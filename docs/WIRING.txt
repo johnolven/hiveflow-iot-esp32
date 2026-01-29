@@ -1,0 +1,96 @@
+# ============================================================
+# WIRING DIAGRAM - ESP32 DevKit V1
+# ============================================================
+#
+#                      ESP32 DevKit V1
+#                    ┌─────────────────┐
+#                    │                 │
+#                    │ EN          D23 │
+#                    │ VP          D22 ├───── OLED SCL
+#                    │ VN          TX0 │
+#                    │ D34         RX0 │
+#                    │ D35         D21 ├───── OLED SDA
+#                    │ D32         D19 │
+#                    │ D33         D18 │
+#      LED R  ───────┤ D25         D5  │
+#      LED G  ───────┤ D26         D17 │
+#      LED B  ───────┤ D27         D16 │
+#                    │ D14         D4  ├───── DHT11 Data
+#                    │ D12         D2  │
+#                    │ D13         D15 │
+#                    │ GND         GND ├───── Common GND
+#                    │ VIN         3V3 ├───── Common 3.3V
+#                    │                 │
+#                    └─────────────────┘
+#
+# ============================================================
+# COMPONENTS AND DETAILED CONNECTIONS
+# ============================================================
+#
+# OLED SSD1306 (0.96" 128x64 I2C)
+# ─────────────────────────────────────
+# OLED Pin   │ Connection
+# ─────────────────────────────────────
+# VCC        │ 3.3V
+# GND        │ GND
+# SCL        │ GPIO 22
+# SDA        │ GPIO 21
+#
+# HW-507 (DHT11 Sensor - Temperature & Humidity)
+# ─────────────────────────────────────
+# HW-507 Pin │ Connection
+# ─────────────────────────────────────
+# S (Data)   │ GPIO 4
+# +          │ 3.3V
+# -          │ GND
+#
+# HW-478 (RGB LED SMD 5050 - Common cathode)
+# ─────────────────────────────────────
+# HW-478 Pin │ Connection
+# ─────────────────────────────────────
+# R          │ GPIO 25 (through 220Ω resistor)
+# G          │ GPIO 26 (through 220Ω resistor)
+# B          │ GPIO 27 (through 220Ω resistor)
+# -          │ GND
+#
+# ============================================================
+# IMPORTANT NOTES
+# ============================================================
+#
+# 1. ESP32 operates at 3.3V logic - DO NOT connect 5V to GPIO!
+#    Connecting 5V to GPIO pins will damage the ESP32.
+#
+# 2. 220Ω resistors are required for the RGB LED to limit
+#    current and prevent LED damage.
+#
+# 3. The DHT11 works with both 3.3V and 5V, but for
+#    consistency and safety, use 3.3V with ESP32.
+#
+# 4. OLED I2C default address is 0x3C. If your display
+#    doesn't work, try 0x3D.
+#
+# 5. The ESP32 DevKit has built-in WiFi antenna - no
+#    external antenna needed.
+#
+# 6. Make sure to install the following libraries:
+#    - Adafruit GFX Library
+#    - Adafruit SSD1306
+#    - DHT sensor library (Adafruit)
+#
+# ============================================================
+# ESP32 ARDUINO CORE VERSION NOTES
+# ============================================================
+#
+# This code is compatible with ESP32 Arduino Core 3.x
+# which uses a new LEDC API:
+#
+# OLD API (Core 2.x):
+#   ledcSetup(channel, freq, resolution)
+#   ledcAttachPin(pin, channel)
+#   ledcWrite(channel, value)
+#
+# NEW API (Core 3.x):
+#   ledcAttach(pin, freq, resolution)
+#   ledcWrite(pin, value)
+#
+# ============================================================
